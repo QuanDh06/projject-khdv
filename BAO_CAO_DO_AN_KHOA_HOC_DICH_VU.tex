@@ -1,0 +1,556 @@
+\documentclass[12pt,a4paper]{report}
+
+% Cấu hình cỡ chữ 13pt
+\usepackage[fontsize=13pt]{scrextend}
+
+% Cấu hình tiếng Việt và Font Times New Roman chuẩn trên Overleaf (pdfLaTeX)
+\usepackage[utf8]{vietnam}
+\usepackage{mathptmx} % Font Times New Roman hỗ trợ bảng mã tiếng Việt T5
+
+% Cấu hình lề trang: Trái 3cm, Phải 2cm, Trên 2.5cm, Dưới 2.5cm
+\usepackage[a4paper, left=3cm, right=2cm, top=2.5cm, bottom=2.5cm]{geometry}
+
+% Giãn dòng 1.5 và căn đều hai lề
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{6pt}
+\sloppy
+
+% Các gói cơ bản cho bảng biểu và mục lục
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage[hidelinks, unicode]{hyperref}
+
+% Định dạng tiêu đề Chương, Mục đơn giản, chuẩn đồ án
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{15}{18}\bfseries\centering}
+  {\MakeUppercase{\chaptertitlename}\ \thechapter}{6pt}{\fontsize{15}{18}\bfseries\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-10pt}{15pt}
+
+\titleformat{\section}
+  {\normalfont\fontsize{14}{17}\bfseries}
+  {\thesection.}{0.5em}{}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{13}{16}\bfseries}
+  {\thesubsection.}{0.5em}{}
+
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{13}{16}\bfseries\itshape}
+  {\thesubsubsection.}{0.5em}{}
+
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+
+\begin{document}
+
+% ============================================================================
+% TRANG BÌA
+% ============================================================================
+\begin{titlepage}
+\begin{center}
+    \textbf{ĐẠI HỌC QUỐC GIA HÀ NỘI}\\
+    \textbf{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ}\\
+    \rule{6cm}{0.8pt}\\[2cm]
+
+    {\fontsize{16}{20}\selectfont \textbf{BÁO CÁO ĐỒ ÁN MÔN HỌC}}\\[0.3cm]
+    {\fontsize{14}{18}\selectfont \textbf{MÔN: KHOA HỌC DỊCH VỤ}}\\[0.2cm]
+    {\fontsize{13}{16}\selectfont \textit{(Học kỳ I -- Năm học 2026--2027)}}\\[2cm]
+
+    {\fontsize{13}{16}\selectfont \textbf{ĐỀ TÀI:}}\\[0.3cm]
+    {\fontsize{16}{22}\selectfont \textbf{XÂY DỰNG HỆ THỐNG ĐẶT LỊCH VÀ ĐIỀU PHỐI\\DỊCH VỤ NỘI KHU KHÁCH SẠN 5 SAO\\(GRAND METROPOLE HOTEL \& RESORT)}}\\[2.2cm]
+
+    \textbf{SINH VIÊN THỰC HIỆN:}\\[0.4cm]
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{|c|l|c|}
+        \hline
+        \textbf{STT} & \multicolumn{1}{c|}{\textbf{Họ và tên}} & \textbf{Mã số sinh viên} \\
+        \hline
+        1 & Phạm Tuấn Minh & 24022692 \\
+        \hline
+        2 & Vũ Thế Quang & 24022720 \\
+        \hline
+        3 & Đàm Hồng Quân & 24022712 \\
+        \hline
+    \end{tabular}
+
+    \vfill
+    \textbf{HÀ NỘI -- 2026}
+\end{center}
+\end{titlepage}
+
+% ============================================================================
+% MỤC LỤC
+% ============================================================================
+\pagenumbering{roman}
+\tableofcontents
+
+% ============================================================================
+% NỘI DUNG CHÍNH
+% ============================================================================
+\newpage
+\pagenumbering{arabic}
+
+% ----------------------------------------------------------------------------
+% CHƯƠNG 1
+% ----------------------------------------------------------------------------
+\chapter{TỔNG QUAN ĐỀ TÀI VÀ CƠ SỞ LÝ THUYẾT KHOA HỌC DỊCH VỤ}
+
+\section{Bối cảnh và Bài toán thực tế tại Khách sạn 5 sao}
+Trong ngành công nghiệp khách sạn và nghỉ dưỡng cao cấp (Luxury Hospitality \& Resort), doanh thu và mức độ hài lòng của khách hàng không chỉ đến từ việc cho thuê buồng phòng lưu trú mà còn phụ thuộc rất lớn vào hệ sinh thái dịch vụ nội khu. Tại các khách sạn 5 sao như mô hình \textbf{Grand Metropole Hotel \& Resort}, khách lưu trú (bao gồm doanh nhân, khách VIP hạng thẻ Platinum, khách ngoại giao và gia đình nghỉ dưỡng) thường xuyên phát sinh nhu cầu đặt trước nhiều dịch vụ giá trị gia tăng:
+\begin{itemize}
+    \item Thủ tục nhận phòng đặc quyền tại sảnh riêng (VIP Club Lounge Check-in), gói nghỉ dưỡng theo giờ trong ngày (Deluxe Day-Use Suite) và chương trình tham quan khảo sát hạng phòng (Hotel Tour).
+    \item Dịch vụ ẩm thực cao cấp gồm đặt bàn tiệc tối Fine Dining tại nhà hàng Pháp, đặt bàn Buffet Hải sản \& Tôm hùm nướng và thưởng thức Trà chiều Hoàng gia Anh.
+    \item Dịch vụ vận chuyển đặc quyền gồm xe sang Mercedes S450 đón/tiễn sân bay Nội Bài và thuê xe Limousine DCar 9 chỗ tham quan Phố cổ theo giờ.
+    \item Dịch vụ chăm sóc sức khỏe và thể thao gồm liệu trình Massage đá nóng \& thảo mộc tại Le Spa, tổ hợp xông hơi đá muối Himalaya \& bồn sục Onsen, lều nghỉ Cabana riêng tư tại bể bơi vô cực tầng thượng và thuê sân Tennis / Pickleball.
+    \item Dịch vụ hội nghị và sự kiện (MICE) gồm thuê phòng họp Hội đồng VIP (Executive Boardroom) và tư vấn khảo sát sảnh tiệc cưới / hội thảo Grand Ballroom.
+\end{itemize}
+
+Trong mô hình vận hành truyền thống, việc tiếp nhận yêu cầu đặt dịch vụ của khách chủ yếu thực hiện thủ công qua điện thoại nội bộ từ phòng nghỉ xuống quầy Lễ tân (Front Desk / Concierge), hoặc ghi chép trên sổ theo dõi và bảng tính rời rạc giữa các bộ phận. Cách thức này dẫn đến nhiều bất cập lớn:
+\begin{enumerate}
+    \item \textbf{Xung đột lịch hẹn và quá tải cục bộ:} Lễ tân không nắm được chính xác tại một thời điểm cụ thể, bộ phận Spa còn bao nhiêu phòng trị liệu trống hay đội xe VIP còn xe Mercedes S450 nào sẵn sàng hay không, dẫn đến việc nhận trùng lịch (overbooking) hoặc buộc khách phải chờ đợi lâu.
+    \item \textbf{Độ trễ thông tin giữa Tiền sảnh (Frontstage) và Hậu sảnh (Backstage):} Khi khách thay đổi giờ hẹn hoặc có yêu cầu cá nhân hóa (ví dụ: kỷ niệm ngày cưới, dị ứng hải sản, cần chuẩn bị rượu Champagne hoặc ghế trẻ em), thông tin truyền đạt thủ công giữa các ca trực rất dễ bị sai lệch hoặc bỏ sót.
+    \item \textbf{Khách hàng thiếu tính chủ động:} Khách lưu trú không thể tự tra cứu danh mục dịch vụ, đơn giá niêm yết và các khung giờ còn trống theo thời gian thực ngay trên điện thoại hoặc máy tính cá nhân.
+    \item \textbf{Rủi ro lộ lọt hoặc mất mát dữ liệu khách VIP:} Khi dùng chung dữ liệu không có cơ chế phân quyền chặt chẽ, nhân viên bộ phận này có thể xem được toàn bộ danh sách khách VIP của bộ phận khác, hoặc thao tác nhầm dẫn đến xóa mất hồ sơ khách hàng trong hệ thống.
+\end{enumerate}
+
+\section{Cơ sở lý thuyết Khoa học Dịch vụ áp dụng trong dự án}
+
+\subsection{Đặc tính của dịch vụ (Mô hình IHIP) trong vận hành khách sạn}
+Theo lý thuyết Khoa học Dịch vụ, các dịch vụ nội khu khách sạn mang bốn đặc tính đặc thù đòi hỏi phải có hệ thống điều phối chuyên biệt:
+\begin{itemize}
+    \item \textbf{Tính vô hình (Intangibility):} Khách hàng không thể kiểm tra trước chất lượng buổi trị liệu Spa hay bữa tiệc Fine Dining trước khi sử dụng. Do đó, giao diện đặt lịch trực tuyến, thông tin mô tả rõ ràng và email xác nhận chuyên nghiệp đóng vai trò là ``bằng chứng hữu hình'' (Physical/Digital Evidence) giúp xây dựng niềm tin cho khách.
+    \item \textbf{Tính không đồng nhất (Heterogeneity):} Mỗi khách lưu trú có nhu cầu cá nhân hóa khác nhau. Hệ thống cần lưu trữ chi tiết ghi chú sở thích, số phòng và lịch sử đặt dịch vụ để nhân viên phục vụ chuẩn bị đúng tiêu chuẩn.
+    \item \textbf{Tính đồng thời giữa sản xuất và tiêu dùng (Inseparability):} Dịch vụ chỉ diễn ra khi cả Chuyên viên phụ trách (Provider) và Khách hàng (Customer) cùng có mặt tại địa điểm phục vụ trong khung giờ đã hẹn.
+    \item \textbf{Tính không thể lưu kho (Perishability):} Một khung giờ trống của phòng họp VIP hay lều nghỉ Cabana nếu không có khách đặt sẽ mất đi doanh thu vĩnh viễn; ngược lại, nếu nhu cầu vượt quá giới hạn phục vụ đồng thời thì chất lượng dịch vụ sẽ suy giảm nghiêm trọng.
+\end{itemize}
+
+\subsection{Mô hình Hệ thống Dịch vụ (Service System -- SSME)}
+Đề tài tiếp cận bài toán dưới góc độ một \textbf{Hệ thống Dịch vụ (Service System)} gồm 4 thành phần tương tác chặt chẽ:
+\begin{enumerate}
+    \item \textbf{Con người (People):} Bao gồm Khách lưu trú (\texttt{customer}), Đội ngũ Lễ tân điều phối ca sáng/chiều (\texttt{secretary}), 7 Trưởng bộ phận chuyên môn trực tiếp phục vụ (\texttt{provider}) và Tổng Quản lý điều hành (\texttt{admin}).
+    \item \textbf{Công nghệ (Technology):} Ứng dụng web đặt lịch và quản lý lịch biểu xây dựng trên nền tảng Easy!Appointments (CodeIgniter 3 MVC, PHP 8.5, MySQL 8.0, Docker Compose).
+    \item \textbf{Tổ chức (Organizations):} Cấu trúc vận hành phân chia thành 5 khối dịch vụ nội khu của Grand Metropole Hotel \& Resort với quy trình phối hợp rõ ràng giữa quầy Lễ tân và các bộ phận chuyên môn.
+    \item \textbf{Thông tin chia sẻ (Shared Information):} Dữ liệu thời gian thực về danh mục dịch vụ, đơn giá, kế hoạch làm việc (\texttt{working\_plan}), năng lực phục vụ đồng thời (\texttt{attendants\_number}) và 6 trạng thái vòng đời lịch hẹn.
+\end{enumerate}
+
+\subsection{Đồng sáng tạo giá trị (Value Co-creation) và Bản thiết kế dịch vụ (Service Blueprint)}
+Theo tư duy Logic dịch vụ chủ đạo (Service-Dominant Logic), khách hàng luôn là người đồng sáng tạo giá trị. Khi khách lưu trú tự thao tác trên quy trình đặt lịch 4 bước (Booking Wizard), lựa chọn dịch vụ, khung giờ và nhập yêu cầu đặc biệt, khách hàng đã trực tiếp cung cấp dữ liệu đầu vào cho hệ thống.
+
+Quy trình dịch vụ trong hệ thống được thiết kế theo mô hình \textbf{Service Blueprint} gồm các lớp:
+\begin{itemize}
+    \item \textbf{Hành động của khách hàng (Customer Actions):} Truy cập cổng đặt lịch $\rightarrow$ Chọn dịch vụ \& chuyên viên $\rightarrow$ Chọn ngày \& giờ trống $\rightarrow$ Nhập thông tin \& ghi chú phòng $\rightarrow$ Nhận xác nhận và sử dụng dịch vụ.
+    \item \textbf{Tương tác tiền sảnh (Frontstage Actions):} Giao diện web hiển thị thông tin dịch vụ, trả về các khung giờ trống theo thời gian thực; nhân viên đón tiếp khách tại sảnh/nhà hàng/Spa theo đúng lịch hẹn.
+    \item \textbf{Hoạt động hậu sảnh (Backstage Actions):} Lễ tân kiểm tra bảng lịch tổng hợp, xác nhận lịch hẹn mới, điều phối nhân sự khi có thay đổi; Trưởng bộ phận chuẩn bị phòng trị liệu, bàn tiệc hoặc xe đưa đón trước giờ khách đến.
+    \item \textbf{Quy trình hệ thống hỗ trợ (Support Processes):} Cơ sở dữ liệu MySQL, thuật toán kiểm tra trùng lịch và sức chứa (\texttt{Availability Library}), bộ kiểm soát phân quyền RBAC (\texttt{Permissions Library}) và dịch vụ gửi thư điện tử xác nhận tự động.
+\end{itemize}
+
+\section{Mục tiêu và Phạm vi của Đề tài}
+Hệ thống được phát triển nhằm đạt được 3 mục tiêu trọng tâm:
+\begin{enumerate}
+    \item \textbf{Số hóa trải nghiệm đặt dịch vụ cho khách lưu trú:} Cung cấp giao diện đặt lịch trực tuyến chuẩn 5 sao (tông màu Navy \& Gold), cho phép khách đặt chỗ nhanh chóng qua 4 bước với khả năng tính toán khung giờ trống chính xác theo thời gian thực.
+    \item \textbf{Điều phối tập trung tại Back-Office:} Cung cấp bảng lịch biểu trực quan (xem theo Ngày, Tuần, Tháng hoặc theo từng nhân sự) giúp Lễ tân và Quản trị viên nắm bắt toàn bộ hoạt động dịch vụ nội khu.
+    \item \textbf{Phân quyền chặt chẽ và bảo mật hồ sơ khách VIP:} Đảm bảo mỗi bộ phận/nhân viên (\texttt{provider}) chỉ được xem và cập nhật thông tin của những khách hàng có lịch đặt với chính bộ phận mình, đồng thời khóa hoàn toàn quyền xóa hồ sơ khách hàng đối với nhân viên.
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+% CHƯƠNG 2
+% ----------------------------------------------------------------------------
+\chapter{PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG}
+
+\section{Kiến trúc Tổng thể và Công nghệ Sử dụng}
+
+\subsection{Kiến trúc triển khai trên Docker Compose}
+Hệ thống được đóng gói và triển khai đồng nhất trên môi trường Docker Compose, kết nối giữa người dùng đầu cuối (Khách lưu trú, Lễ tân, Nhân viên, Admin) với máy chủ thông qua cổng nội bộ (Port 80) hoặc đường hầm Cloudflare Tunnel (\texttt{cloudflared}). Bên trong môi trường Docker gồm các dịch vụ phối hợp chặt chẽ:
+\begin{itemize}
+    \item \textbf{Nginx 1.23 (Web Server):} Tiếp nhận các yêu cầu HTTP từ trình duyệt, phân phối các tệp tĩnh (CSS, JS, hình ảnh) và chuyển tiếp các yêu cầu xử lý động sang PHP-FPM qua giao thức FastCGI cổng 9000.
+    \item \textbf{PHP-FPM 8.5 (CodeIgniter 3 MVC):} Thực thi toàn bộ mã nguồn ứng dụng, xử lý logic đặt lịch, kiểm tra phân quyền, giao tiếp với cơ sở dữ liệu qua PDO/MySQLi và gửi email xác nhận.
+    \item \textbf{MySQL 8.0 (Database):} Lưu trữ toàn bộ dữ liệu có cấu trúc của hệ thống với bảng mã \texttt{utf8mb4\_unicode\_ci} hỗ trợ đầy đủ tiếng Việt.
+    \item \textbf{Node.js 22 + Gulp (Asset Builder):} Tự động biên dịch mã nguồn giao diện SCSS và JavaScript thành các tệp nén \texttt{.min.css} và \texttt{.min.js}.
+    \item \textbf{Các công cụ quản trị và phụ trợ:} \texttt{phpMyAdmin} (quản trị cơ sở dữ liệu trực quan tại cổng 8080), \texttt{Mailpit} (máy chủ SMTP giả lập giúp bắt và kiểm tra toàn bộ email xác nhận tại cổng 8025), \texttt{Swagger UI} (tài liệu hóa REST API v1 tại cổng 8000), \texttt{Baikal CalDAV} và \texttt{OpenLDAP}.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Các công nghệ thành phần sử dụng trong hệ thống}
+\label{tab:cong_nghe}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{|p{3.2cm}|p{4.5cm}|X|}
+\hline
+\textbf{Tầng hệ thống} & \textbf{Công nghệ / Công cụ} & \textbf{Vai trò trong hệ thống} \\
+\hline
+Frontend & HTML5, Bootstrap 5, SCSS, jQuery, FullCalendar, Flatpickr & Giao diện đặt lịch 4 bước cho khách hàng và lịch biểu kéo-thả tại trang quản trị. \\
+\hline
+Build Tool & Node.js 22, Gulp, Babel & Tự động biên dịch và nén tài nguyên \texttt{.min.css}, \texttt{.min.js} trong thư mục \texttt{assets/}. \\
+\hline
+Backend & PHP 8.5-FPM, CodeIgniter 3 (MVC) & Xử lý nghiệp vụ đặt lịch, kiểm soát phân quyền, tính toán khung giờ trống và cung cấp REST API v1. \\
+\hline
+Cơ sở dữ liệu & MySQL 8.0 (\texttt{utf8mb4\_unicode\_ci}) & Lưu trữ người dùng, phân quyền, danh mục, dịch vụ, ca làm việc và lịch hẹn. \\
+\hline
+Hạ tầng triển khai & Docker, Docker Compose, Nginx 1.23, Mailpit, Cloudflare Tunnel & Đóng gói môi trường phát triển và triển khai, kiểm thử gửi email và hỗ trợ truy cập qua tên miền công khai. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Tổ chức mã nguồn theo mô hình MVC}
+Mã nguồn trong thư mục \texttt{application/} được chia thành các lớp rõ ràng:
+\begin{itemize}
+    \item \textbf{Controllers (\texttt{application/controllers/}):} Gồm \texttt{Booking.php} (xử lý trang đặt lịch của khách), \texttt{Calendar.php} (hiển thị và điều phối lịch biểu Back-Office), \texttt{Customers.php} (quản lý hồ sơ khách hàng), \texttt{Services.php}, \texttt{Service\_categories.php}, \texttt{Providers.php}, \texttt{Secretaries.php}, \texttt{Admins.php} và thư mục \texttt{api/v1/} cho các kết nối RESTful API.
+    \item \textbf{Models (\texttt{application/models/}):} Gồm \texttt{Appointments\_model.php}, \texttt{Customers\_model.php}, \texttt{Services\_model.php}, \texttt{Providers\_model.php}, \texttt{Secretaries\_model.php}, \texttt{Roles\_model.php}, \texttt{Settings\_model.php} đảm nhiệm truy vấn và kiểm tra tính hợp lệ của dữ liệu.
+    \item \textbf{Libraries (\texttt{application/libraries/}):} Chứa các thư viện xử lý nghiệp vụ chuyên sâu như \texttt{Availability.php} (tính toán khung giờ trống), \texttt{Permissions.php} (kiểm tra quyền truy cập dữ liệu khách hàng), \texttt{Notifications.php} (gửi thông báo email), \texttt{Synchronization.php} (đồng bộ lịch).
+    \item \textbf{Views (\texttt{application/views/}):} Gồm các tệp bố cục trong \texttt{layouts/}, các trang chính trong \texttt{pages/} và các thành phần giao diện tái sử dụng trong \texttt{components/} (như \texttt{booking\_header.php}, \texttt{company\_color\_style.php}).
+\end{itemize}
+
+\section{Thiết kế Cơ chế Phân quyền Người dùng và Bảo mật (RBAC)}
+
+Hệ thống quản lý quyền truy cập thông qua bảng \texttt{ea\_roles} kết hợp với thư viện kiểm soát phạm vi dữ liệu \texttt{Permissions} (\texttt{application/libraries/Permissions.php}) và \texttt{Roles\_model} (\texttt{application/models/Roles\_model.php}).
+
+\subsection{Cơ chế mã hóa quyền bằng mặt nạ bit (Bitmask)}
+Trong tệp \texttt{application/config/constants.php}, mỗi phân hệ tài nguyên (\texttt{appointments}, \texttt{customers}, \texttt{services}, \texttt{users}, \texttt{system\_settings}, \texttt{user\_settings}) được gán một số nguyên là tổng của 4 quyền cơ bản:
+\begin{itemize}
+    \item \texttt{PRIV\_VIEW = 1} (Quyền Xem dữ liệu)
+    \item \texttt{PRIV\_ADD = 2} (Quyền Thêm mới bản ghi)
+    \item \texttt{PRIV\_EDIT = 4} (Quyền Chỉnh sửa bản ghi)
+    \item \texttt{PRIV\_DELETE = 8} (Quyền Xóa bản ghi)
+\end{itemize}
+Khi giải mã tại hàm \texttt{Roles\_model::get\_permissions\_by\_slug()}, hệ thống tách số nguyên này thành 4 cờ logic (\texttt{view}, \texttt{add}, \texttt{edit}, \texttt{delete}). Cụ thể:
+\begin{itemize}
+    \item Giá trị \texttt{15} ($1 + 2 + 4 + 8$): Cho phép toàn quyền Xem, Thêm, Sửa, Xóa.
+    \item Giá trị \texttt{7} ($1 + 2 + 4$): Cho phép Xem, Thêm, Sửa nhưng \textbf{cấm quyền Xóa}.
+    \item Giá trị \texttt{0}: Không có quyền truy cập vào phân hệ.
+\end{itemize}
+
+\subsection{Ma trận phân quyền chi tiết giữa 4 vai trò}
+Bảng \ref{tab:phan_quyen} quy định rõ quyền hạn của từng nhóm tác nhân trong khách sạn.
+
+\begin{table}[htbp]
+\centering
+\caption{Ma trận phân quyền chi tiết theo 4 vai trò người dùng}
+\label{tab:phan_quyen}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{|p{3.2cm}|p{2.2cm}|X|p{2.8cm}|p{2.2cm}|}
+\hline
+\textbf{Chức năng} & \textbf{Khách hàng} (\texttt{customer}) & \textbf{Nhân viên} (\texttt{provider}) & \textbf{Lễ tân} (\texttt{secretary}) & \textbf{Quản trị viên} (\texttt{admin}) \\
+\hline
+Đặt lịch trực tuyến & Có & Có & Có & Có \\
+\hline
+Lịch hẹn (\texttt{appointments}) & Chỉ xem qua link cá nhân & Xem / Thêm / Sửa / Xóa (Chỉ lịch của mình) & Toàn quyền trên các bộ phận được giao & Toàn quyền (\texttt{15}) \\
+\hline
+Hồ sơ Khách hàng (\texttt{customers}) & Không (\texttt{0}) & Chỉ xem và cập nhật khách có lịch với mình; cấm xóa (\texttt{7}) & Xem, thêm, sửa, xóa toàn bộ khách (\texttt{15}) & Toàn quyền (\texttt{15}) \\
+\hline
+Dịch vụ (\texttt{services}) & Không (\texttt{0}) & Không (\texttt{0}) & Không (\texttt{0}) & Toàn quyền (\texttt{15}) \\
+\hline
+Nhân sự (\texttt{users}) & Không (\texttt{0}) & Không (\texttt{0}) & Không (\texttt{0}) & Toàn quyền (\texttt{15}) \\
+\hline
+Cấu hình hệ thống & Không (\texttt{0}) & Không (\texttt{0}) & Không (\texttt{0}) & Toàn quyền (\texttt{15}) \\
+\hline
+Cài đặt cá nhân & Không (\texttt{0}) & Toàn quyền (\texttt{15}) & Toàn quyền (\texttt{15}) & Toàn quyền (\texttt{15}) \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Chính sách bảo vệ dữ liệu khách hàng đối với Nhân viên (Provider)}
+Để đáp ứng yêu cầu bảo mật thông tin khách lưu trú VIP tại khách sạn 5 sao, nhóm đã thực hiện tùy biến chuyên sâu ở cả tầng Cơ sở dữ liệu, tầng Model/Library và tầng Giao diện đối với vai trò \texttt{provider}:
+\begin{enumerate}
+    \item \textbf{Chặn triệt để quyền xóa khách hàng:}
+    \begin{itemize}
+        \item Trong bảng \texttt{ea\_roles}, cột \texttt{customers} của vai trò \texttt{provider} được cấu hình bằng \texttt{7} (chỉ có Xem, Thêm, Sửa).
+        \item Tại phương thức \texttt{Roles\_model::get\_permissions\_by\_slug()}, hệ thống kiểm tra nếu \texttt{\$slug === DB\_SLUG\_PROVIDER} thì ép cứng \texttt{\$permissions[PRIV\_CUSTOMERS]['delete'] = false}.
+        \item Trên giao diện quản lý khách hàng (\texttt{application/views/pages/customers.php}), nút Xóa bị ẩn hoàn toàn đối với nhân viên; đồng thời tại Controller \texttt{Customers::destroy()}, nếu có yêu cầu gọi xóa trực tiếp qua API/HTTP thì hệ thống lập tức trả về lỗi \texttt{403 Forbidden}.
+    \end{itemize}
+    \item \textbf{Giới hạn phạm vi xem hồ sơ khách hàng theo lịch hẹn thực tế:}
+    \begin{itemize}
+        \item Trong thư viện \texttt{Permissions::has\_customer\_access(int \$user\_id, int \$customer\_id)}, khi người dùng đăng nhập có vai trò \texttt{DB\_SLUG\_PROVIDER}, hệ thống thực hiện truy vấn vào bảng \texttt{ea\_appointments} với điều kiện \texttt{id\_users\_provider = \$user\_id} và \texttt{id\_users\_customer = \$customer\_id}.
+        \item Chỉ khi tồn tại ít nhất một lịch hẹn giữa nhân viên đó và khách hàng (\texttt{num\_rows() > 0}), hàm mới trả về \texttt{true}.
+        \item Cơ chế lọc này được áp dụng đồng thời tại danh sách tìm kiếm khách hàng (\texttt{Customers::search()}), chi tiết khách hàng (\texttt{Customers::find()}) và danh sách chọn nhanh khách hàng trên màn hình lịch biểu (\texttt{Calendar::index()}). Nhờ vậy, nhân viên bộ phận Nhà hàng không thể xem thông tin khách đặt dịch vụ Spa hay Xe đưa đón sân bay.
+    \end{itemize}
+\end{enumerate}
+
+\section{Thiết kế Cơ sở dữ liệu}
+
+Hệ thống sử dụng 10 bảng dữ liệu chính trong MySQL, trong đó 6 bảng giữ vai trò cốt lõi đối với nghiệp vụ đặt lịch và điều phối dịch vụ khách sạn:
+
+\begin{table}[htbp]
+\centering
+\caption{Cấu trúc các bảng dữ liệu cốt lõi trong hệ thống}
+\label{tab:csdl}
+{\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.4cm}|>{\raggedright\arraybackslash}p{4.3cm}|X|}
+\hline
+\textbf{Tên bảng} & \textbf{Các trường khóa \& thuộc tính chính} & \textbf{Mục đích lưu trữ} \\
+\hline
+\texttt{ea\_roles} & \texttt{id} (PK), \texttt{name}, \texttt{slug}, \texttt{is\_admin}, \texttt{appointments}, \texttt{customers}, \texttt{services}, \texttt{users}, \texttt{system\_settings}, \texttt{user\_settings} & Định nghĩa 4 vai trò người dùng và lưu điểm phân quyền Bitmask cho từng phân hệ chức năng. \\
+\hline
+\texttt{ea\_users} & \texttt{id} (PK), \texttt{first\_name}, \texttt{last\_name}, \texttt{email}, \texttt{phone\_number}, \texttt{address}, \texttt{city}, \texttt{notes}, \texttt{id\_roles} (FK) & Lưu hồ sơ cá nhân của toàn bộ người dùng (Admin, Lễ tân, Chuyên viên và Khách lưu trú). \\
+\hline
+\texttt{ea\_user\_settings} & \texttt{id\_users} (PK/FK), \texttt{username}, \texttt{password}, \texttt{working\_plan}, \texttt{working\_plan\_exceptions}, \texttt{notifications}, \texttt{calendar\_view} & Lưu thông tin đăng nhập (mật khẩu băm Bcrypt) và lịch làm việc JSON của từng nhân sự nội bộ. \\
+\hline
+\texttt{ea\_service\_categories} & \texttt{id} (PK), \texttt{name}, \texttt{description} & Lưu 5 nhóm danh mục dịch vụ nội khu của khách sạn 5 sao. \\
+\hline
+\texttt{ea\_services} & \texttt{id} (PK), \texttt{name}, \texttt{duration}, \texttt{price}, \texttt{currency}, \texttt{location}, \texttt{color}, \texttt{attendants\_number}, \texttt{slot\_interval}, \texttt{id\_service\_categories} (FK) & Lưu thông tin chi tiết của 14 dịch vụ khách sạn, bao gồm thời lượng, giá tiền VNĐ, vị trí và sức chứa đồng thời. \\
+\hline
+\texttt{ea\_services\_providers} & \texttt{id\_users} (FK), \texttt{id\_services} (FK) & Bảng trung gian nhiều-nhiều ánh xạ chuyên viên nào phụ trách thực hiện dịch vụ nào. \\
+\hline
+\texttt{ea\_secretaries\_providers} & \texttt{id\_users\_secretary} (FK), \texttt{id\_users\_provider} (FK) & Bảng trung gian phân quyền cho Lễ tân được phép quản lý và điều phối lịch của những chuyên viên nào. \\
+\hline
+\texttt{ea\_appointments} & \texttt{id} (PK), \texttt{book\_datetime}, \texttt{start\_datetime}, \texttt{end\_datetime}, \texttt{status}, \texttt{location}, \texttt{notes}, \texttt{hash}, \texttt{is\_unavailability}, \texttt{id\_users\_provider} (FK), \texttt{id\_users\_customer} (FK), \texttt{id\_services} (FK) & Lưu trữ toàn bộ lịch hẹn của khách lưu trú (\texttt{is\_unavailability = 0}) và lịch bận/bảo trì của nhân viên (\texttt{is\_unavailability = 1}). \\
+\hline
+\end{tabularx}
+}
+\end{table}
+
+\section{Thuật toán Tính toán Khung giờ trống và Quy trình Nghiệp vụ}
+
+\subsection{Thuật toán tính toán khung giờ trống theo thời gian thực (Availability)}
+Khi khách lưu trú chọn một dịch vụ, một chuyên viên phụ trách và một ngày cụ thể trên giao diện đặt lịch, hệ thống gửi yêu cầu tới \texttt{Booking::get\_available\_hours()}. Thư viện \texttt{Availability} (\texttt{application/libraries/Availability.php}) xử lý tính toán theo 5 bước tuần tự:
+\begin{enumerate}
+    \item \textbf{Kiểm tra ngày nghỉ toàn khách sạn:} Kiểm tra bảng \texttt{ea\_blocked\_periods} thông qua hàm \texttt{is\_entire\_date\_blocked()}. Nếu ngày được chọn nằm trong giai đoạn khóa lịch toàn cục, hệ thống trả về danh sách rỗng.
+    \item \textbf{Lấy khung giờ làm việc gốc trong ngày:} Đọc cấu hình JSON \texttt{working\_plan} của chuyên viên theo thứ trong tuần (ví dụ: mở cửa từ \texttt{06:30} đến \texttt{22:30} hoặc \texttt{23:00}). Nếu ngày đó có cấu hình ngoại lệ trong \texttt{working\_plan\_exceptions}, hệ thống ưu tiên áp dụng khung giờ ngoại lệ.
+    \item \textbf{Trừ thời gian nghỉ giao ca và sự kiện bận:} Gọi hàm \texttt{remove\_breaks()} để cắt bỏ khoảng thời gian nghỉ bàn giao ca (\texttt{13:30 -- 14:00}) và gọi hàm \texttt{remove\_unavailability\_events()} để loại bỏ các khoảng thời gian nhân viên báo bận đột xuất.
+    \item \textbf{Kiểm tra xung đột lịch và sức chứa đồng thời (\texttt{consider\_multiple\_attendants}):} Hệ thống chia khoảng thời gian làm việc còn lại thành các mốc giờ cách nhau \texttt{slot\_interval = 30} phút, mỗi mốc có độ dài bằng thời lượng dịch vụ \texttt{duration}. Tại mỗi mốc giờ $[t_{\text{start}}, t_{\text{end}}]$:
+    \begin{itemize}
+        \item Kiểm tra xem chuyên viên có đang bận thực hiện một dịch vụ khác trong khoảng thời gian đó hay không (\texttt{get\_other\_service\_attendants\_number()}). Nếu có, bỏ qua mốc giờ này.
+        \item Đếm số lượng lịch hẹn đã đặt của cùng dịch vụ đó trong khoảng $[t_{\text{start}}, t_{\text{end}}]$ (\texttt{get\_attendants\_number\_for\_period()}). Nếu số lượng đã đặt nhỏ hơn sức chứa tối đa của dịch vụ (\texttt{attendants\_number}), mốc giờ đó được đưa vào danh sách khung giờ còn trống.
+    \end{itemize}
+    \item \textbf{Kiểm tra giới hạn thời gian đặt trước (\texttt{consider\_book\_advance\_timeout}):} Loại bỏ các mốc giờ đã qua hoặc quá sát giờ hiện tại để bộ phận chuyên môn kịp chuẩn bị phục vụ.
+\end{enumerate}
+
+\subsection{Quy trình khách lưu trú đặt dịch vụ trực tuyến qua 4 bước}
+\begin{enumerate}
+    \item \textbf{Bước 1 -- Chọn Dịch vụ và Chuyên viên phụ trách:} Khách hàng chọn 1 trong 14 dịch vụ được gom nhóm theo 5 danh mục. Giao diện tự động hiển thị thẻ mô tả chi tiết quyền lợi, đơn giá (VNĐ), thời lượng (phút) và địa điểm phục vụ.
+    \item \textbf{Bước 2 -- Chọn Ngày và Khung giờ mong muốn:} Khách hàng chọn ngày trên lịch Flatpickr và nhấn chọn một trong các khung giờ trống được hệ thống tính toán theo thời gian thực.
+    \item \textbf{Bước 3 -- Nhập Thông tin cá nhân và Ghi chú đặc biệt:} Khách hàng điền Tên, Họ, Email, Số điện thoại, Địa chỉ/Số phòng lưu trú và Ghi chú yêu cầu phục vụ (ví dụ: chuẩn bị xe đón chuyến bay VN214, bàn tiệc nhìn ra vườn, tinh dầu oải hương...).
+    \item \textbf{Bước 4 -- Kiểm tra và Xác nhận đặt dịch vụ:} Khách hàng rà soát toàn bộ thông tin và nhấn Xác nhận. Hệ thống lưu thông tin khách hàng vào bảng \texttt{ea\_users}, tạo bản ghi lịch hẹn mới trong bảng \texttt{ea\_appointments} ở trạng thái \texttt{Đã đặt}, sinh mã định danh \texttt{hash} và gửi email xác nhận kèm tệp lịch \texttt{.ics}.
+\end{enumerate}
+
+\subsection{Quy trình điều phối và phục vụ tại Back-Office}
+Quá trình xử lý một lịch hẹn tại phân hệ quản trị tuân theo vòng đời 6 trạng thái (\texttt{Đã đặt}, \texttt{Đã xác nhận}, \texttt{Khách đang sử dụng}, \texttt{Hoàn thành}, \texttt{Đã đổi lịch}, \texttt{Đã huỷ}):
+\begin{enumerate}
+    \item \textbf{Tiếp nhận và Xác nhận (Lễ tân / Secretary):}
+    \begin{itemize}
+        \item Lễ tân đăng nhập vào trang quản trị (\texttt{/calendar}), theo dõi bảng lịch tổng hợp của tất cả 7 bộ phận chuyên môn.
+        \item Khi có lịch mới ở trạng thái \texttt{Đã đặt}, Lễ tân kiểm tra thông tin phòng của khách, liên hệ xác nhận với bộ phận chuyên môn và chuyển trạng thái lịch hẹn sang \texttt{Đã xác nhận}.
+        \item Trường hợp khách gọi điện trực tiếp xuống quầy Concierge, Lễ tân chủ động bấm tạo lịch hẹn mới ngay trên Lịch biểu và gán cho Chuyên viên tương ứng.
+    \end{itemize}
+    \item \textbf{Thực hiện Dịch vụ (Nhân viên / Provider):}
+    \begin{itemize}
+        \item Trưởng bộ phận / Chuyên viên đăng nhập tài khoản cá nhân, theo dõi lịch phục vụ của riêng bộ phận mình và đọc kỹ ghi chú yêu cầu của khách.
+        \item Khi khách đến sử dụng dịch vụ tại điểm chạm (Lounge, Nhà hàng, Spa, Sảnh đón xe, Phòng họp), chuyên viên chuyển trạng thái lịch sang \texttt{Khách đang sử dụng} và cập nhật thành \texttt{Hoàn thành} sau khi kết thúc quy trình phục vụ.
+    \end{itemize}
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+% CHƯƠNG 3
+% ----------------------------------------------------------------------------
+\chapter{TRIỂN KHAI HỆ THỐNG VÀ KỊCH BẢN DỮ LIỆU THỰC TẾ}
+
+\section{Tùy biến Giao diện Đặt lịch Chuẩn Khách sạn 5 Sao}
+Để phù hợp với hình ảnh sang trọng của \textbf{Grand Metropole Hotel \& Resort}, nhóm đã tùy biến giao diện người dùng tại các tệp \texttt{application/views/components/booking\_header.php}, \texttt{company\_color\_style.php} và \texttt{booking\_footer.php}:
+\begin{itemize}
+    \item \textbf{Bảng màu Luxury Navy \& Gold:} Sử dụng tông màu xanh Navy đậm (\texttt{\#0f2942} và \texttt{\#1c4268}) kết hợp đường viền và biểu tượng 5 sao màu vàng kim (\texttt{\#c5a059} và \texttt{\#e5c378}), nền khung mô tả dịch vụ màu kem sáng (\texttt{\#fcfaf5}).
+    \item \textbf{Phông chữ và bố cục:} Sử dụng phông chữ tiêu đề \texttt{Playfair Display} kết hợp phông chữ nội dung tiếng Việt \texttt{Be Vietnam Pro}; Việt hóa hoàn toàn hệ thống nhãn hiển thị và thông báo trong \texttt{application/language/vietnamese/translations\_lang.php}.
+\end{itemize}
+
+\section{Dữ liệu Dịch vụ Triển khai tại Grand Metropole Hotel \& Resort}
+Hệ thống được nạp sẵn kịch bản dữ liệu thực tế thông qua tệp \texttt{docker/seed-hotel.php}. Ca làm việc tiêu chuẩn của khách sạn (\texttt{company\_working\_plan}) được cấu hình từ \texttt{06:30} đến \texttt{22:30} các ngày trong tuần (riêng Thứ Sáu và Thứ Bảy mở rộng đến \texttt{23:00}), kèm khung giờ nghỉ giao ca từ \texttt{13:30} đến \texttt{14:00}.
+
+Danh mục 5 nhóm và 14 dịch vụ chuẩn 5 sao được cấu hình chi tiết như Bảng \ref{tab:dich_vu}.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\centering\arraybackslash}p{0.6cm}|p{5.1cm}|>{\centering\arraybackslash}p{1.6cm}|>{\raggedleft\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{1.2cm}|p{3.1cm}|}
+\caption{Danh mục 5 nhóm và 14 dịch vụ nội khu tại Grand Metropole Hotel \& Resort}
+\label{tab:dich_vu} \\
+\hline
+\textbf{TT} & \textbf{Tên dịch vụ} & \textbf{Thời lượng} & \textbf{Đơn giá} & \textbf{Sức chứa} & \textbf{Địa điểm phục vụ} \\
+\hline
+\endfirsthead
+\hline
+\textbf{TT} & \textbf{Tên dịch vụ} & \textbf{Thời lượng} & \textbf{Đơn giá} & \textbf{Sức chứa} & \textbf{Địa điểm phục vụ} \\
+\hline
+\endhead
+\multicolumn{6}{|l|}{\textbf{Nhóm 1: Lưu trú, Nhận phòng VIP \& Tham quan}} \\
+\hline
+1 & Thủ tục Nhận phòng Đặc quyền (VIP Club Lounge Check-in) & 30 phút & Miễn phí & 2 & Executive Lounge -- Tầng 18 \\
+\hline
+2 & Gói Nghỉ dưỡng Trong ngày -- Deluxe Day-Use Suite & 240 phút & 2.200.000 VNĐ & 3 & Khối Tháp Chính -- Tầng 8--15 \\
+\hline
+3 & Trải nghiệm Tham quan Khách sạn \& Tư vấn Hạng phòng & 45 phút & Miễn phí & 2 & Sảnh Chính -- Tầng 1 \\
+\hline
+\multicolumn{6}{|l|}{\textbf{Nhóm 2: Ẩm thực, Bàn tiệc \& Trà chiều}} \\
+\hline
+4 & Đặt bàn Tiệc tối Fine Dining -- Nhà hàng Pháp Le Beaulieu & 120 phút & 1.850.000 VNĐ & 5 & Nhà hàng Le Beaulieu -- Tầng 2 \\
+\hline
+5 & Đặt bàn Buffet Hải sản \& Tôm hùm Nướng & 120 phút & 1.250.000 VNĐ & 10 & Nhà hàng The Verandah -- Tầng 1 \\
+\hline
+6 & Trà chiều Hoàng gia Anh (Royal High Tea Set) & 90 phút & 790.000 VNĐ & 6 & La Terrasse Lounge -- Sảnh Vườn \\
+\hline
+\multicolumn{6}{|l|}{\textbf{Nhóm 3: Đưa đón Sân bay \& Xe sang Limousine}} \\
+\hline
+7 & Xe sang Mercedes S450 Đón/Tiễn Sân bay Nội Bài (1 chiều) & 60 phút & 1.500.000 VNĐ & 2 & Sảnh Đón Xe VIP -- Cổng Ngô Quyền \\
+\hline
+8 & Thuê xe Limousine DCar 9 chỗ Tham quan Phố cổ & 180 phút & 2.800.000 VNĐ & 2 & Sảnh Đón Xe VIP -- Cổng Ngô Quyền \\
+\hline
+\multicolumn{6}{|l|}{\textbf{Nhóm 4: Wellness, Spa, Bể bơi \& Thể thao}} \\
+\hline
+9 & Liệu trình Hoàng gia -- Massage Đá nóng \& Thảo mộc & 90 phút & 1.150.000 VNĐ & 3 & Le Spa du Metropole -- Tầng 4 \\
+\hline
+10 & Tổ hợp Xông hơi Đá muối Himalaya \& Bồn sục Onsen & 60 phút & 650.000 VNĐ & 6 & Khu Onsen -- Tầng 4 \\
+\hline
+11 & Đặt lều nghỉ Cabana Riêng tư tại Bể bơi Vô cực & 120 phút & 950.000 VNĐ & 4 & Bể bơi Vô cực -- Tầng 20 \\
+\hline
+12 & Thuê Sân Tennis / Pickleball Tiêu chuẩn Quốc tế & 60 phút & 550.000 VNĐ & 2 & Khu Thể thao -- Cánh Đông \\
+\hline
+\multicolumn{6}{|l|}{\textbf{Nhóm 5: Phòng Họp, Hội nghị \& Sự kiện VIP}} \\
+\hline
+13 & Thuê Phòng Họp Hội đồng VIP -- Executive Boardroom & 120 phút & 3.500.000 VNĐ & 2 & Business Center -- Tầng 3 \\
+\hline
+14 & Tư vấn \& Khảo sát Sảnh Tiệc cưới / Hội thảo Grand Ballroom & 60 phút & Miễn phí & 2 & Thăng Long Ballroom -- Tầng 2 \\
+\hline
+\end{longtable}
+}
+
+\section{Danh sách Tài khoản Nhân sự và Khách hàng Mẫu}
+Kịch bản \texttt{docker/seed-hotel.php} khởi tạo sẵn 10 tài khoản nhân sự vận hành (gồm 1 Quản trị viên, 2 Lễ tân ca sáng/chiều và 7 Trưởng bộ phận chuyên môn) như Bảng \ref{tab:tai_khoan}, cùng với 10 hồ sơ khách lưu trú VIP và 14 lịch hẹn mẫu trải đều từ ngày hôm qua, hôm nay đến hai ngày kế tiếp.
+
+\begin{table}[htbp]
+\centering
+\caption{Danh sách tài khoản vận hành hệ thống}
+\label{tab:tai_khoan}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{|p{3.0cm}|X|p{2.6cm}|p{2.4cm}|}
+\hline
+\textbf{Vai trò} & \textbf{Họ tên và Chức danh} & \textbf{Tài khoản} & \textbf{Mật khẩu} \\
+\hline
+Quản trị viên (Admin) & Đàm Quân -- Tổng Quản lý Điều hành (General Manager) & \texttt{administrator} & \texttt{administrator} \\
+\hline
+Lễ tân (Secretary) & Phạm Lan Hương -- Lễ tân Trưởng (Ca Sáng) & \texttt{lanhuong} & \texttt{12345678} \\
+\hline
+Lễ tân (Secretary) & Đỗ Minh Trang -- Lễ tân Quốc tế (Ca Chiều) & \texttt{minhtrang} & \texttt{12345678} \\
+\hline
+Nhân viên (Provider) & Nguyễn Hoàng Bách -- Quản gia Trưởng (Butler) & \texttt{hoangbach} & \texttt{12345678} \\
+\hline
+Nhân viên (Provider) & Trần Khánh Linh -- Giám sát Khối Lưu trú & \texttt{khanhlinh} & \texttt{12345678} \\
+\hline
+Nhân viên (Provider) & Lê Bảo Sơn -- Quản lý Nhà hàng \& Sommelier & \texttt{baoson} & \texttt{12345678} \\
+\hline
+Nhân viên (Provider) & Vũ Thuỳ Dương -- Trưởng nhóm Đón tiếp Nhà hàng & \texttt{thuyduong} & \texttt{12345678} \\
+\hline
+Nhân viên (Provider) & Đặng Quốc Trung -- Trưởng bộ phận Concierge \& Xe VIP & \texttt{quoctrung} & \texttt{12345678} \\
+\hline
+Nhân viên (Provider) & Bùi Mai Phương -- Quản lý Le Spa \& Wellness & \texttt{maiphuong} & \texttt{12345678} \\
+\hline
+Nhân viên (Provider) & Phan Gia Huy -- Giám đốc Hội nghị \& Sự kiện & \texttt{giahuy} & \texttt{12345678} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Hướng dẫn Khởi chạy và Kiểm thử Hệ thống}
+
+\subsection{Quy trình khởi chạy bằng Docker Compose}
+Để khởi chạy toàn bộ hệ thống và nạp dữ liệu mẫu khách sạn, người vận hành thực hiện các lệnh sau trên cửa sổ dòng lệnh:
+\begin{verbatim}
+cd easyappointments
+docker compose up -d
+docker compose exec php-fpm php index.php console migrate
+docker compose exec php-fpm php docker/seed-hotel.php
+\end{verbatim}
+
+Các đường dẫn truy cập hệ thống sau khi khởi chạy:
+\begin{itemize}
+    \item \textbf{Trang đặt lịch dành cho Khách lưu trú:} \texttt{http://localhost/index.php}
+    \item \textbf{Trang Quản trị và Điều phối (Back-Office):} \texttt{http://localhost/index.php/login}
+    \item \textbf{Quản trị Cơ sở dữ liệu (phpMyAdmin):} \texttt{http://localhost:8080} (Tài khoản: \texttt{root} / Mật khẩu: \texttt{secret})
+    \item \textbf{Kiểm tra hộp thư xác nhận (Mailpit):} \texttt{http://localhost:8025}
+    \item \textbf{Tài liệu giao tiếp REST API v1 (Swagger UI):} \texttt{http://localhost:8000}
+\end{itemize}
+
+\subsection{Kết quả kiểm thử chức năng và phân quyền}
+Nhóm đã tiến hành kiểm thử thực tế trên các kịch bản vận hành cốt lõi của khách sạn:
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả kiểm thử các kịch bản nghiệp vụ chính}
+\label{tab:kiem_thu}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{|c|p{3.8cm}|X|p{2.0cm}|}
+\hline
+\textbf{Mã KT} & \textbf{Kịch bản kiểm thử} & \textbf{Kết quả thực tế} & \textbf{Đánh giá} \\
+\hline
+TC-01 & Khách lưu trú đặt dịch vụ trực tuyến qua 4 bước & Hệ thống hiển thị đúng dịch vụ theo nhóm, trừ giờ nghỉ giao ca 13:30--14:00, tạo lịch hẹn ở trạng thái \texttt{Đã đặt} và gửi email xác nhận. & Đạt \\
+\hline
+TC-02 & Kiểm tra giới hạn sức chứa đồng thời (\texttt{attendants\_number}) & Khi số lượt đặt trong một khung giờ đạt ngưỡng tối đa \texttt{attendants\_number}, khung giờ đó tự động khóa đối với lượt đặt tiếp theo. & Đạt \\
+\hline
+TC-03 & Lễ tân (\texttt{lanhuong}) điều phối lịch và quản lý khách hàng & Lễ tân xem được lịch của cả 7 bộ phận, kéo-thả đổi giờ hẹn, chuyển trạng thái sang \texttt{Đã xác nhận} và có đủ quyền Thêm/Sửa/Xóa khách hàng. & Đạt \\
+\hline
+TC-04 & Chuyên viên (\texttt{baoson}) xem danh sách khách hàng & Chỉ hiển thị những khách hàng có lịch đặt bàn tại nhà hàng do \texttt{baoson} phụ trách; ẩn toàn bộ khách hàng của các bộ phận khác. & Đạt \\
+\hline
+TC-05 & Chuyên viên (\texttt{baoson}) thử xóa hồ sơ khách hàng & Nút Xóa bị ẩn trên giao diện; khi gửi yêu cầu xóa trực tiếp tới máy chủ, hệ thống chặn lại và trả về mã lỗi \texttt{403 Forbidden}. & Đạt \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ----------------------------------------------------------------------------
+% CHƯƠNG 4
+% ----------------------------------------------------------------------------
+\chapter{ĐÁNH GIÁ CHẤT LƯỢNG DỊCH VỤ, KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+
+\section{Đánh giá Hệ thống theo Mô hình Chất lượng Dịch vụ SERVQUAL}
+Dưới góc độ môn học \textbf{Khoa học dịch vụ}, hiệu quả của hệ thống sau khi triển khai tại Grand Metropole Hotel \& Resort được đánh giá theo 5 tiêu chí của mô hình \textbf{SERVQUAL}:
+\begin{enumerate}
+    \item \textbf{Phương tiện hữu hình (Tangibles):} Cổng đặt lịch trực tuyến có thiết kế sang trọng (Navy \& Gold), hiển thị rõ ràng thời lượng, đơn giá VNĐ và vị trí tầng/sảnh của từng dịch vụ, tạo ấn tượng chuyên nghiệp xứng tầm khách sạn 5 sao.
+    \item \textbf{Độ tin cậy (Reliability):} Thuật toán tính toán khung giờ trống tự động loại bỏ hoàn toàn sai sót đặt trùng lịch hoặc vượt quá sức chứa của từng bộ phận; mọi lịch hẹn đều có email xác nhận và mã định danh \texttt{hash} minh bạch.
+    \item \textbf{Khả năng đáp ứng (Responsiveness):} Khách lưu trú có thể tra cứu khung giờ trống và hoàn tất đặt chỗ chỉ trong vài chục giây mà không cần chờ kết nối điện thoại qua nhiều bộ phận.
+    \item \textbf{Năng lực phục vụ và Sự đảm bảo (Assurance):} Cơ chế phân quyền RBAC bằng Bitmask và chính sách khóa quyền xóa khách hàng (\texttt{customers = 7}), kết hợp giới hạn phạm vi xem khách hàng theo bộ phận phụ trách giúp bảo vệ an toàn tuyệt đối dữ liệu khách VIP.
+    \item \textbf{Sự thấu cảm (Empathy):} Hệ thống lưu trữ chi tiết ghi chú cá nhân hóa của từng khách lưu trú (số phòng, sở thích, yêu cầu đặc biệt), giúp đội ngũ Quản gia và Chuyên viên chủ động chuẩn bị chu đáo trước khi khách đến.
+\end{enumerate}
+
+\section{Kết luận}
+Đồ án đã hoàn thành toàn bộ các mục tiêu đề ra, kết hợp chặt chẽ giữa lý thuyết Khoa học Dịch vụ (Hệ thống dịch vụ SSME, Đồng sáng tạo giá trị, Service Blueprint, Quản trị công suất và SERVQUAL) với việc phát triển và tùy biến hệ thống phần mềm thực tế cho đơn vị \textbf{Grand Metropole Hotel \& Resort}:
+\begin{enumerate}
+    \item Xây dựng và chuẩn hóa 5 nhóm danh mục cùng 14 dịch vụ nội khu chuẩn 5 sao với đầy đủ thông số thời lượng, đơn giá, địa điểm và sức chứa đồng thời (\texttt{attendants\_number}).
+    \item Số hóa quy trình đặt lịch trực tuyến 4 bước cho khách lưu trú và xây dựng bảng lịch biểu điều phối tập trung tại Back-Office cho đội ngũ Lễ tân và Quản trị viên.
+    \item Thiết lập cơ chế phân quyền bảo mật chặt chẽ cho 4 vai trò người dùng, đặc biệt giải quyết triệt để bài toán phân tách phạm vi dữ liệu khách hàng và chống xóa hồ sơ khách VIP đối với vai trò Nhân viên (\texttt{provider}).
+    \item Đóng gói hoàn chỉnh hệ thống trên nền tảng Docker Compose kèm kịch bản khởi tạo dữ liệu tự động (\texttt{docker/seed-hotel.php}), đảm bảo tính sẵn sàng cao khi triển khai thực tế.
+\end{enumerate}
+
+\section{Hướng phát triển tiếp theo}
+Trong thời gian tới, hệ thống có thể được tiếp tục nâng cấp và mở rộng theo các hướng sau:
+\begin{enumerate}
+    \item \textbf{Tích hợp với hệ thống quản lý khách sạn PMS (Property Management System):} Tự động đối chiếu số phòng và tên khách lưu trú khi đặt dịch vụ, đồng thời tự động hạch toán chi phí dịch vụ nội khu vào hóa đơn tổng khi khách làm thủ tục trả phòng (Check-out).
+    \item \textbf{Tích hợp trợ lý ảo AI Concierge Chatbot:} Kết nối mô hình ngôn ngữ lớn với hệ thống REST API v1 (\texttt{/api/v1/availabilities}, \texttt{/api/v1/appointments}) để tư vấn dịch vụ và hỗ trợ khách đặt lịch tự động qua giao diện trò chuyện đa ngôn ngữ.
+    \item \textbf{Tối ưu hóa doanh thu theo khung giờ (Dynamic Pricing \& Yield Management):} Bổ sung cơ chế áp dụng mức giá ưu đãi tự động vào các khung giờ thấp điểm tại khu vực Spa và Nhà hàng nhằm dàn đều nhu cầu và tối đa hóa hiệu suất khai thác tài nguyên dịch vụ.
+\end{enumerate}
+
+% ============================================================================
+% TÀI LIỆU THAM KHẢO
+% ============================================================================
+\newpage
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+
+\bibitem{maglio}
+Maglio, P. P., \& Spohrer, J. (2008). \textit{Fundamentals of service science}. Journal of the Academy of Marketing Science, 36(1), 18--20.
+
+\bibitem{vargo}
+Vargo, S. L., \& Lusch, R. F. (2004). \textit{Evolving to a new dominant logic for marketing}. Journal of Marketing, 68(1), 1--17.
+
+\bibitem{bitner}
+Bitner, M. J., Ostrom, A. L., \& Morgan, F. N. (2008). \textit{Service blueprinting: A practical technique for service innovation}. California Management Review, 50(3), 66--94.
+
+\bibitem{parasuraman}
+Parasuraman, A., Zeithaml, V. A., \& Berry, L. L. (1988). \textit{SERVQUAL: A multiple-item scale for measuring consumer perceptions of service quality}. Journal of Retailing, 64(1), 12--40.
+
+\bibitem{easyappointments}
+Tselegidis, A. (2025). \textit{Easy!Appointments -- Open Source Appointment Scheduler Documentation}. Truy cập từ \url{https://easyappointments.org}.
+
+\end{thebibliography}
+
+\end{document}

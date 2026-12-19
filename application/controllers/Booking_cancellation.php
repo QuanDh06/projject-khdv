@@ -76,7 +76,7 @@ class Booking_cancellation extends EA_Controller
                 abort(403, 'Forbidden');
             }
 
-            // Apply rate limiting for cancellations (5 per 10 minutes per IP)
+            // Apply rate limiting for cancellations
             $this->apply_cancellation_rate_limit();
 
             // Sanitize cancellation reason (limit length and strip dangerous content)
@@ -85,6 +85,8 @@ class Booking_cancellation extends EA_Controller
             $occurrences = $this->appointments_model->get(['hash' => $appointment_hash]);
 
             if (empty($occurrences)) {
+                $this->record_failed_cancellation_attempt();
+
                 html_vars([
                     'page_title' => lang('appointment_not_found'),
                     'company_color' => setting('company_color'),
@@ -101,6 +103,8 @@ class Booking_cancellation extends EA_Controller
 
                 return;
             }
+
+            $this->clear_cancellation_rate_limit();
 
             $appointment = $occurrences[0];
 
@@ -175,6 +179,10 @@ class Booking_cancellation extends EA_Controller
     private function apply_cancellation_rate_limit(): void
     {
         try {
+            if (!$this->config->item('rate_limiting')) {
+                return;
+            }
+
             $this->load->driver('cache', ['adapter' => 'file']);
 
             if (!isset($this->cache) || !is_object($this->cache)) {
@@ -187,14 +195,7 @@ class Booking_cancellation extends EA_Controller
 
             $attempts = $this->cache->get($cache_key);
 
-            if ($attempts === false) {
-                $this->cache->save($cache_key, 1, 600); // 10 minutes
-                return;
-            }
-
-            $this->cache->save($cache_key, $attempts + 1, 600);
-
-            if ($attempts >= 5) {
+            if ($attempts !== false && $attempts >= 5) {
                 log_message('error', 'Cancellation rate limit exceeded for IP: ' . $ip);
                 throw new RuntimeException('Too many cancellation attempts. Please try again later.');
             }
@@ -202,6 +203,44 @@ class Booking_cancellation extends EA_Controller
             throw $e;
         } catch (Throwable $e) {
             log_message('error', 'Cache error in cancellation rate limiting: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Record a failed cancellation attempt (when appointment hash does not exist).
+     */
+    private function record_failed_cancellation_attempt(): void
+    {
+        try {
+            if (!$this->config->item('rate_limiting') || !isset($this->cache) || !is_object($this->cache)) {
+                return;
+            }
+
+            $ip = $this->input->ip_address();
+            $cache_key = 'cancellation_attempts_' . str_replace([':', '.'], '_', $ip);
+            $attempts = $this->cache->get($cache_key);
+
+            $this->cache->save($cache_key, $attempts === false ? 1 : $attempts + 1, 600);
+        } catch (Throwable $e) {
+            log_message('error', 'Cache error recording failed cancellation attempt: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Clear the cancellation rate limit counter once a valid appointment hash is matched.
+     */
+    private function clear_cancellation_rate_limit(): void
+    {
+        try {
+            if (!isset($this->cache) || !is_object($this->cache)) {
+                return;
+            }
+
+            $ip = $this->input->ip_address();
+            $cache_key = 'cancellation_attempts_' . str_replace([':', '.'], '_', $ip);
+            $this->cache->delete($cache_key);
+        } catch (Throwable $e) {
+            log_message('error', 'Cache error clearing cancellation rate limit: ' . $e->getMessage());
         }
     }
 }

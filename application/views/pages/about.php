@@ -2,149 +2,72 @@
 
 <?php section('content'); ?>
 
-<div id="about-page" class="container backend-page py-3">
+<div id="about-page" class="container backend-page py-4">
     <div id="about" class="col-lg-8 offset-lg-2">
 
-        <div class="text-center my-5">
-            <img src="<?= base_url('assets/img/logo.png') ?>" alt="Easy!Appointments Logo" class="mb-5">
-
-            <h3>
-                Easy!Appointments
+        <div class="text-center my-4">
+            <img src="<?= base_url('assets/img/logo.png') ?>" alt="<?= e(setting('company_name')) ?>" class="mb-3" style="max-height: 72px;">
+            <div class="text-uppercase fw-semibold mb-1" style="font-size: 12px; letter-spacing: 2px; color: #c59d45;">
+                ★ ★ ★ ★ ★ &nbsp;Luxury Hotel &amp; Resort
+            </div>
+            <h3 class="fw-bold mb-1">
+                <?= e(setting('company_name')) ?>
             </h3>
             <h6 class="text-primary">
-                Online Appointment Scheduler
+                Hệ thống Đặt lịch &amp; Điều phối Dịch vụ Nội khu Khách sạn 5 Sao
             </h6>
         </div>
 
-        <p class="mb-5">
-            <?= lang('about_app_info') ?>
-        </p>
-
-        <div class="card mb-5">
-            <div class="card-header">
-                <h5 class="fw-light mb-0">
-                    <?= lang('current_version') ?>
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="fw-semibold mb-0">
+                    <i class="fas fa-concierge-bell me-2"></i>Giới thiệu Hệ thống
                 </h5>
             </div>
             <div class="card-body">
-                <strong>
-                    <?= config('version') ?>
-                </strong>
+                <p class="mb-2">
+                    Hệ thống <strong>Hotel Concierge &amp; Service Booking Management System</strong> được thiết kế chuyên biệt cho <strong><?= e(setting('company_name')) ?></strong> nhằm số hóa quy trình đặt trước dịch vụ của khách lưu trú và điều phối công suất phục vụ giữa Quầy Lễ tân (Front Desk) với 5 khối dịch vụ nội khu:
+                </p>
+                <ul class="mb-0">
+                    <li><strong>Lưu trú, Nhận phòng VIP &amp; Tham quan:</strong> VIP Club Lounge Check-in, Deluxe Day-Use Suite, Hotel Tour.</li>
+                    <li><strong>Ẩm thực, Bàn tiệc &amp; Trà chiều:</strong> Fine Dining Le Beaulieu, Buffet Hải sản The Verandah, Trà chiều Hoàng gia Anh.</li>
+                    <li><strong>Đưa đón Sân bay &amp; Xe sang Limousine:</strong> Mercedes S450 Nội Bài, Limousine DCar 9 chỗ tham quan Phố cổ.</li>
+                    <li><strong>Wellness, Spa, Bể bơi &amp; Thể thao:</strong> Massage Đá nóng Le Spa, Xông hơi Đá muối &amp; Onsen, Lều Cabana Bể bơi Vô cực, Sân Tennis/Pickleball.</li>
+                    <li><strong>Phòng Họp, Hội nghị &amp; Sự kiện VIP:</strong> Phòng họp Hội đồng Executive Boardroom, Khảo sát Sảnh tiệc Grand Ballroom.</li>
+                </ul>
             </div>
         </div>
 
-        <h4 class="fw-light mb-3">
-            <?= lang('latest_blog_posts') ?>
-        </h4>
-
-        <div class="card mb-5">
-            <div class="card-body">
-                <?php if (empty(vars('blog_posts'))): ?>
-                    <div class="alert alert-warning mb-0">
-                        <?= lang('blog_posts_load_error') ?>
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header">
+                        <h6 class="fw-semibold mb-0">
+                            <i class="fas fa-code-branch me-2 text-primary"></i><?= lang('current_version') ?>
+                        </h6>
                     </div>
-                <?php else: ?>
-                    <ul class="list-group list-group-flush">
-                        <?php foreach (vars('blog_posts') as $post): ?>
-                            <li class="list-group-item d-flex justify-content-between align-items-start">
-                                <div class="me-auto">
-                                    <a href="<?= e($post['link']) ?>" 
-                                       target="_blank" class="text-decoration-none small">
-                                        <?= e($post['title']) ?>
-                                        <i class="fas fa-external-link-alt ms-1 small"></i>
-                                    </a>
-                                </div>
-                                <?php if (!empty($post['pub_date'])): ?>
-                                    <span class="badge bg-light text-muted">
-                                        <?= date('M j, Y', strtotime($post['pub_date'])) ?>
-                                    </span>
-                                <?php endif; ?>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
-                <?php endif; ?>
+                    <div class="card-body">
+                        <strong>Phiên bản <?= config('version') ?> (Hotel Concierge Edition)</strong>
+                        <div class="text-muted small mt-1">Nền tảng lõi: Easy!Appointments (GPL-3.0)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header">
+                        <h6 class="fw-semibold mb-0">
+                            <i class="fas fa-shield-alt me-2 text-primary"></i>Chính sách Phân quyền &amp; Bảo mật
+                        </h6>
+                    </div>
+                    <div class="card-body small">
+                        Phân quyền RBAC 4 cấp (Admin, Lễ tân, Chuyên viên, Khách lưu trú) với cơ chế bảo vệ dữ liệu khách VIP và giới hạn phạm vi tra cứu theo bộ phận phụ trách.
+                    </div>
+                </div>
             </div>
         </div>
 
-        <h4 class="fw-light mb-3">
-            <?= lang('premium') ?>
-        </h4>
-
-        <p>
-            <?= lang('about_app_premium') ?>
-        </p>
-
-        <div class="mb-5">
-            <a class="btn btn-primary d-block w-100 btn-lg m-auto" href="https://easyappointments.org/premium" target="_blank">
-                <i class="fas fa-crown me-2 text-warning"></i>
-                <?= lang('go_premium') ?>
-            </a>
-        </div>
-
-        <h4 class="fw-light mb-3">
-            <?= lang('support') ?>
-        </h4>
-
-        <p>
-            <?= lang('about_app_support') ?>
-        </p>
-
-        <div class="row mb-5">
-            <div class="col-lg-6 mb-3">
-                <a class="btn btn-outline-secondary d-block" href="https://easyappointments.org" target="_blank">
-                    <i class="fas fa-external-link-alt me-2"></i>
-                    <?= lang('official_website') ?>
-                </a>
-            </div>
-
-            <div class="col-lg-6 mb-3">
-                <a class="btn btn-outline-secondary d-block"
-                   href="https://groups.google.com/forum/#!forum/easy-appointments" target="_blank">
-                    <i class="fas fa-external-link-alt me-2"></i>
-                    <?= lang('support_group') ?>
-                </a>
-            </div>
-
-            <div class="col-lg-6 mb-3">
-                <a class="btn btn-outline-secondary d-block"
-                   href="https://github.com/alextselegidis/easyappointments/issues" target="_blank">
-                    <i class="fas fa-external-link-alt me-2"></i>
-                    <?= lang('project_issues') ?>
-                </a>
-            </div>
-
-            <div class="col-lg-6 mb-3">
-                <a class="btn btn-outline-secondary d-block" href="https://facebook.com/easyappts" target="_blank">
-                    <i class="fas fa-external-link-alt me-2"></i>
-                    Facebook
-                </a>
-            </div>
-
-            <div class="col-lg-6 mb-3">
-                <a class="btn btn-outline-secondary d-block" href="https://x.com/easyappts" target="_blank">
-                    <i class="fas fa-external-link-alt me-2"></i>
-                    X.com
-                </a>
-            </div>
-        </div>
-
-        <h4 class="fw-light mb-3">
-            <?= lang('license') ?>
-        </h4>
-
-        <p>
-            <?= lang('about_app_license') ?>
-        </p>
-
-        <div class="mb-5">
-            <a class="btn btn-outline-secondary d-block w-50 m-auto" href="https://www.gnu.org/licenses/gpl-3.0.en.html"
-               target="_blank">
-                <i class="fas fa-external-link-alt me-2"></i>
-                GPL-3.0
-            </a>
-        </div>
     </div>
 </div>
 
 <?php end_section('content'); ?>
-
